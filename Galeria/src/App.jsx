@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar.jsx'
+import Header from './components/Header.jsx'
 import CategoryBar from './components/CategoryBar.jsx'
 import Gallery from './components/Gallery.jsx'
 import AddPhotoModal from './components/AddPhotoModal.jsx'
@@ -18,15 +19,34 @@ function App()
     ? zdjecia
     : zdjecia.filter(z => z.category === aktywnaKategoria)
 
+    /**
+     * Removes a photo from the gallery by its ID.
+     *
+     * @param {number} id - The unique ID of the photo to remove.
+     * @returns {void}
+     */
     function usunZdjecie(id) {
       setZdjecia(zdjecia.filter(z => z.id !== id))
     }
 
+    /**
+     * Adds a new photo to the gallery.
+     * Automatically generates a new ID and sets favorite to false.
+     *
+     * @param {Object} nowe - The new photo object.
+     * @returns {void}
+     */
     function dodajZdjecie(nowe) {
       const noweId = Math.max(...zdjecia.map(z => z.id)) + 1
       setZdjecia([...zdjecia, { ...nowe, id: noweId, favorite: false }])
     }
 
+    /**
+     * Toggles the favorite status of a photo.
+     *
+     * @param {number} id - The unique ID of the photo to update.
+     * @returns {void}
+     */
     function przelaczUlubione(id) {
       setZdjecia(
         zdjecia.map(z => (z.id === id ? { ...z, favorite: !z.favorite } : z))
